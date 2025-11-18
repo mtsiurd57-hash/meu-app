@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ozenly - Bem-Estar Premium</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">✨ Ozenly</h1>
+            <button class="header-icon" id="notification-btn">🔔</button>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- Página: Home -->
+        <div id="page-home" class="page active">
+            <div class="container">
+                <section class="greeting">
+                    <h2>Olá, Bem-vinda de volta!</h2>
+                    <p>Como está seu bem-estar hoje?</p>
+                </section>
+
+                <section class="card mood-check-in">
+                    <h3>Como você está hoje?</h3>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="amazing">😊</button>
+                        <button class="mood-btn" data-mood="good">🙂</button>
+                        <button class="mood-btn" data-mood="okay">😐</button>
+                        <button class="mood-btn" data-mood="bad">😔</button>
+                        <button class="mood-btn" data-mood="awful">😰</button>
+                    </div>
+                </section>
+
+                <section class="card hydration-card">
+                    <h3>Hidratação Diária</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="water-progress" style="width: 0%;"></div>
+                    </div>
+                    <p><span id="water-count">0</span> / 8 copos</p>
+                    <button class="btn btn-secondary" id="add-water-btn">+ Adicionar um copo</button>
+                </section>
+
+                <section class="card routine-card">
+                    <h3>Rotina Ozenly</h3>
+                    <p class="routine-time">Próxima dose: <strong>19:00</strong></p>
+                    <button class="btn btn-primary">Tomar Agora</button>
+                </section>
+
+                <section class="card focus-card">
+                    <h3>Momento de Respirar</h3>
+                    <p>Encontre seu centro e acalme a mente.</p>
+                    <button class="btn btn-soft" onclick="navigateTo('focus')">Iniciar Sessão</button>
+                </section>
+            </div>
+        </div>
+
+        <!-- Página: Diário -->
+        <div id="page-diary" class="page">
+            <div class="container">
+                <h2>Diário Emocional</h2>
+                
+                <div class="card">
+                    <h3>Como você está se sentindo?</h3>
+                    <div class="mood-selector">
+                        <button class="mood-btn-diary" data-mood="amazing">😊</button>
+                        <button class="mood-btn-diary" data-mood="good">🙂</button>
+                        <button class="mood-btn-diary" data-mood="okay">😐</button>
+                        <button class="mood-btn-diary" data-mood="bad">😔</button>
+                        <button class="mood-btn-diary" data-mood="awful">😰</button>
+                    </div>
+                    <textarea id="diary-note" placeholder="Adicione uma nota (opcional)..."></textarea>
+                    <button class="btn btn-primary" id="save-diary-btn">Salvar Entrada</button>
+                </div>
+
+                <div class="card">
+                    <h3>Seu Progresso Esta Semana</h3>
+                    <div class="weekly-chart">
+                        <!-- Gráfico simples com emojis -->
+                        <div class="chart-bar" data-day="Seg">Seg<br><span class="mood-chart">😊</span></div>
+                        <div class="chart-bar" data-day="Ter">Ter<br><span class="mood-chart">🙂</span></div>
+                        <div class="chart-bar" data-day="Qua">Qua<br><span class="mood-chart">😐</span></div>
+                        <div class="chart-bar" data-day="Qui">Qui<br><span class="mood-chart">😊</span></div>
+                        <div class="chart-bar" data-day="Sex">Sex<br><span class="mood-chart">-</span></div>
+                        <div class="chart-bar" data-day="Sab">Sab<br><span class="mood-chart">-</span></div>
+                        <div class="chart-bar" data-day="Dom">Dom<br><span class="mood-chart">-</span></div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Entradas Anteriores</h3>
+                    <div id="diary-history">
+                        <p class="placeholder-text">Suas entradas aparecerão aqui.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página: Rotina -->
+        <div id="page-routine" class="page">
+            <div class="container">
+                <h2>Minha Rotina Ozenly</h2>
+                
+                <div class="card">
+                    <h3>Progresso de Tratamento</h3>
+                    <p>Semana <strong>3</strong> de 12</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 25%; background-color: var(--gold);"></div>
+                    </div>
+                    <p>25% Completo</p>
+                </div>
+
+                <div class="card">
+                    <h3>Próxima Dose</h3>
+                    <p class="routine-time">Hoje, <strong>19:00</strong></p>
+                    <button class="btn btn-secondary">Configurar Lembrete</button>
+                </div>
+
+                <div class="card">
+                    <h3>Histórico de Uso</h3>
+                    <ul>
+                        <li>Hoje, 07:00 ✅</li>
+                        <li>Ontem, 19:00 ✅</li>
+                        <li>Ontem, 07:00 ✅</li>
+                    </ul>
+                    <a href="#" class="link-soft">Ver histórico completo</a>
+                </div>
+
+                <div class="card">
+                    <h3>Dicas de Uso</h3>
+                    <ul>
+                        <li>• Use após o café da manhã</li>
+                        <li>• Mantenha horários fixos</li>
+                        <li>• Evite pular doses</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página: Receitas -->
+        <div id="page-recipes" class="page">
+            <div class="container">
+                <h2>Receitas Saudáveis</h2>
+                
+                <input type="search" class="search-bar" placeholder="Pesquisar receitas...">
+
+                <div class="filter-tags">
+                    <button class="tag">Low-carb</button>
+                    <button class="tag">Leve</button>
+                    <button class="tag">Detox</button>
+                    <button class="tag">Proteína</button>
+                </div>
+
+                <div class="recipe-grid">
+                    <article class="card recipe-card">
+                        <img src="https://picsum.photos/seed/salad1/400/250.jpg" alt="Salada Power">
+                        <h3>Salada Power</h3>
+                        <p>⏱ 15 min | 🥗 Low-carb</p>
+                    </article>
+                    <article class="card recipe-card">
+                        <img src="https://picsum.photos/seed/smoothie1/400/250.jpg" alt="Vitamina Detox">
+                        <h3>Vitamina Detox</h3>
+                        <p>⏱ 10 min | 🥤 Detox</p>
+                    </article>
+                    <article class="card recipe-card">
+                        <img src="https://picsum.photos/seed/salmon1/400/250.jpg" alt="Salmão com Aspargos">
+                        <h3>Salmão com Aspargos</h3>
+                        <p>⏱ 20 min | 🐟 Proteína</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página: Premium -->
+        <div id="page-premium" class="page">
+            <div class="container">
+                <div class="premium-header">
+                    <h2>✨ Ozenly+ ✨</h2>
+                    <p>Desbloqueie o potencial completo do seu bem-estar</p>
+                </div>
+                
+                <div class="benefits-list">
+                    <p>✓ Todos os áudios premium</p>
+                    <p>✓ Receitas ilimitadas</p>
+                    <p>✓ Relatórios completos</p>
+                    <p>✓ Tema dourado exclusivo</p>
+                    <p>✓ Widgets personalizados</p>
+                    <p>✓ Sem anúncios</p>
+                </div>
+
+                <div class="pricing-cards">
+                    <div class="card pricing-card">
+                        <h4>Acesso Rápido</h4>
+                        <p class="price">R$ 1,99</p>
+                        <p class="price-detail">Por 24 horas</p>
+                        <p class="price-info">Acesso total + relatórios</p>
+                        <button class="btn btn-secondary">Comprar por 24h</button>
+                    </div>
+                    
+                    <div class="card pricing-card featured">
+                        <span class="popular-badge">🔥 MAIS POPULAR</span>
+                        <h4>Plano Trimestral</h4>
+                        <p class="price">R$ 49,90</p>
+                        <p class="price-detail">a cada 3 meses</p>
+                        <p class="price-info">Equivale a R$ 16,63/mês</p>
+                        <button class="btn btn-primary">Iniciar Teste Grátis</button>
+                    </div>
+
+                    <div class="card pricing-card">
+                         <span class="investment-badge">✨ MELHOR INVESTIMENTO</span>
+                        <h4>Acesso Vitalício</h4>
+                        <p class="price">R$ 89,90</p>
+                        <p class="price-detail">Pague uma vez só</p>
+                        <p class="price-info">Acesso para sempre</p>
+                        <button class="btn btn-soft">Comprar Vitalício</button>
+                    </div>
+                </div>
+
+                <p class="trial-info">Teste gratuito por 7 dias. Cancelar a qualquer momento.</p>
+            </div>
+        </div>
+        
+        <!-- Página: Modo Foco -->
+        <div id="page-focus" class="page">
+            <div class="container focus-container">
+                <button class="back-btn" onclick="navigateTo('home')">← Voltar</button>
+                <h2>Modo Foco / Respiração</h2>
+                <div class="breathing-circle" id="breathing-circle"></div>
+                <p class="breathing-text" id="breathing-text">Pronto para começar?</p>
+                <div class="focus-duration">
+                    <button class="tag focus-tag" data-duration="30">30s</button>
+                    <button class="tag focus-tag" data-duration="60">1min</button>
+                    <button class="tag focus-tag" data-duration="120">2min</button>
+                </div>
+                <button class="btn btn-primary" id="start-breathing-btn">Iniciar Sessão</button>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-link active">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="#diary" class="nav-link">
+            <span class="nav-icon">📖</span>
+            <span>Diário</span>
+        </a>
+        <a href="#routine" class="nav-link">
+            <span class="nav-icon">💊</span>
+            <span>Rotina</span>
+        </a>
+        <a href="#recipes" class="nav-link">
+            <span class="nav-icon">🥗</span>
+            <span>Receitas</span>
+        </a>
+        <a href="#premium" class="nav-link">
+            <span class="nav-icon">👑</span>
+            <span>Premium</span>
+        </a>
+    </nav>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

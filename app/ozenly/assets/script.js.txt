@@ -1,0 +1,213 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Estado da Aplicação ---
+    const state = {
+        mood: {},
+        water: 0,
+        diary: []
+    };
+
+    // --- Funções de Estado (LocalStorage) ---
+    const saveState = () => {
+        localStorage.setItem('ozenlyState', JSON.stringify(state));
+    };
+
+    const loadState = () => {
+        const savedState = localStorage.getItem('ozenlyState');
+        if (savedState) {
+            Object.assign(state, JSON.parse(savedState));
+        }
+    };
+
+    // --- Funções de Navegação ---
+    const navigateTo = (pageId) => {
+        window.location.hash = pageId;
+    };
+
+    const router = () => {
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        pages.forEach(page => page.classList.remove('active'));
+        navLinks.forEach(link => link.classList.remove('active'));
+
+        const hash = window.location.hash.substring(1) || 'home';
+        const activePage = document.getElementById(`page-${hash}`);
+        const activeNavLink = document.querySelector(`.nav-link[href="#${hash}"]`);
+
+        if (activePage) {
+            activePage.classList.add('active');
+        }
+        if (activeNavLink) {
+            activeNavLink.classList.add('active');
+        }
+        
+        // Renderiza conteúdo dinâmico da página
+        renderPageContent(hash);
+    };
+
+    // --- Renderização de Conteúdo Dinâmico ---
+    const renderPageContent = (page) => {
+        switch(page) {
+            case 'home':
+                updateHomeUI();
+                break;
+            case 'diary':
+                renderDiaryHistory();
+                break;
+        }
+    };
+
+    // --- Lógica da Página Home ---
+    const updateHomeUI = () => {
+        // Atualizar Humor
+        const today = new Date().toLocaleDateString('pt-BR');
+        const todayMood = state.mood[today];
+        document.querySelectorAll('.mood-btn').forEach(btn => {
+            btn.classList.remove('selected');
+            if (btn.dataset.mood === todayMood) {
+                btn.classList.add('selected');
+            }
+        });
+
+        // Atualizar Hidratação
+        document.getElementById('water-count').innerText = state.water;
+        const waterProgress = document.getElementById('water-progress');
+        waterProgress.style.width = `${(state.water / 8) * 100}%`;
+    };
+
+    // --- Event Listeners da Página Home ---
+    document.querySelectorAll('.mood-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const mood = e.target.dataset.mood;
+            const today = new Date().toLocaleDateString('pt-BR');
+            state.mood[today] = mood;
+            saveState();
+            updateHomeUI();
+        });
+    });
+
+    document.getElementById('add-water-btn').addEventListener('click', () => {
+        if (state.water < 8) {
+            state.water++;
+            saveState();
+            updateHomeUI();
+        }
+    });
+
+    // --- Lógica da Página Diário ---
+    document.querySelectorAll('.mood-btn-diary').forEach(button => {
+        button.addEventListener('click', (e) => {
+            document.querySelectorAll('.mood-btn-diary').forEach(btn => btn.classList.remove('selected'));
+            e.target.classList.add('selected');
+        });
+    });
+
+    document.getElementById('save-diary-btn').addEventListener('click', () => {
+        const selectedMoodEl = document.querySelector('.mood-btn-diary.selected');
+        const note = document.getElementById('diary-note').value;
+        
+        if (!selectedMoodEl) {
+            alert('Por favor, selecione como você está se sentindo.');
+            return;
+        }
+
+        const entry = {
+            date: new Date().toLocaleString('pt-BR'),
+            mood: selectedMoodEl.dataset.mood,
+            note: note
+        };
+
+        state.diary.unshift(entry); // Adiciona ao início do array
+        saveState();
+        renderDiaryHistory();
+
+        // Limpa o formulário
+        document.getElementById('diary-note').value = '';
+        document.querySelectorAll('.mood-btn-diary').forEach(btn => btn.classList.remove('selected'));
+        
+        alert('Entrada salva com sucesso!');
+    });
+
+    const renderDiaryHistory = () => {
+        const historyContainer = document.getElementById('diary-history');
+        if (state.diary.length === 0) {
+            historyContainer.innerHTML = '<p class="placeholder-text">Suas entradas aparecerão aqui.</p>';
+            return;
+        }
+
+        historyContainer.innerHTML = state.diary.map(entry => `
+            <div class="diary-entry">
+                <div class="diary-entry-date">${entry.date}</div>
+                <p><strong>Humor:</strong> ${getMoodEmoji(entry.mood)} ${entry.note ? `- ${entry.note}` : ''}</p>
+            </div>
+        `).join('');
+    };
+    
+    const getMoodEmoji = (mood) => {
+        const moods = { amazing: '😊', good: '🙂', okay: '😐', bad: '😔', awful: '😰' };
+        return moods[mood] || '😐';
+    };
+
+    // --- Lógica da Página Foco ---
+    let breathingInterval;
+    document.getElementById('start-breathing-btn').addEventListener('click', () => {
+        const circle = document.getElementById('breathing-circle');
+        const text = document.getElementById('breathing-text');
+        const durations = { '30': 4000, '60': 8000, '120': 16000 }; // Total cycle time
+        const selectedDuration = durations[document.querySelector('.focus-tag.selected')?.dataset.duration] || 8000;
+        
+        let phase = 0;
+        const phases = [
+            { text: 'Inspire...', duration: selectedDuration / 4 },
+            { text: 'Segure...', duration: selectedDuration / 4 },
+            { text: 'Expire...', duration: selectedDuration / 2 },
+        ];
+
+        circle.classList.add('active');
+        document.getElementById('start-breathing-btn').disabled = true;
+        document.getElementById('start-breathing-btn').innerText = 'Sessão em andamento...';
+
+        const runCycle = () => {
+            text.innerText = phases[phase].text;
+            phase = (phase + 1) % phases.length;
+        };
+
+        runCycle();
+        breathingInterval = setInterval(runCycle, phases[0].duration);
+        
+        // Para a sessão após um tempo (ex: 1 minuto)
+        setTimeout(() => {
+            clearInterval(breathingInterval);
+            circle.classList.remove('active');
+            text.innerText = 'Pronto para começar?';
+            document.getElementById('start-breathing-btn').disabled = false;
+            document.getElementById('start-breathing-btn').innerText = 'Iniciar Sessão';
+        }, 60000); // 60 segundos de sessão total
+    });
+
+    document.querySelectorAll('.focus-tag').forEach(tag => {
+        tag.addEventListener('click', (e) => {
+            document.querySelectorAll('.focus-tag').forEach(t => t.classList.remove('selected'));
+            e.target.classList.add('selected');
+        });
+    });
+
+    // --- Lógica da Página Premium (Mock) ---
+    document.querySelectorAll('.pricing-card .btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const plan = e.target.closest('.pricing-card').querySelector('h4').innerText;
+            alert(`Você escolheu o plano: ${plan}. (Esta é uma demonstração)`);
+        });
+    });
+
+    // --- Inicialização ---
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', () => {
+        loadState();
+        router();
+    });
+    
+    // Expor a função de navegação globalmente para o inline onclick no HTML
+    window.navigateTo = navigateTo;
+});
